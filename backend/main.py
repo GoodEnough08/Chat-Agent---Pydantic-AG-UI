@@ -14,11 +14,24 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# Allow the Vite dev server to call our FastAPI backend from the browser
-frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+# Allow both the deployed Render Static Site and local Vite dev servers
+default_origins = [
+    "https://chatagent-frontend.onrender.com",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+extra_origins = [
+    origin.strip().rstrip("/")
+    for origin in (
+        os.getenv("FRONTEND_ORIGINS") or os.getenv("FRONTEND_ORIGIN") or ""
+    ).split(",")
+    if origin.strip()
+]
+allowed_origins = list(dict.fromkeys([*default_origins, *extra_origins]))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[frontend_origin],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
