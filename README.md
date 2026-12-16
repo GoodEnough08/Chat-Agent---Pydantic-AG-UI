@@ -210,7 +210,21 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 11. Challenges Faced and Solutions
+## 11. Testing
+
+Run the backend integration tests (uses Pydantic AI's `TestModel`, no live API key required):
+```bash
+backend/.venv/bin/python -m unittest discover -s backend/tests -v
+```
+
+Run the frontend typecheck, production build, and linter:
+```bash
+cd frontend && npm run build && npm run lint
+```
+
+---
+
+## 12. Challenges Faced and Solutions
 
 1. **Connecting Vite (non-Next.js) to CopilotKit:**
    - *Challenge:* Many CopilotKit examples assume a Next.js API route (`/api/copilotkit`).
